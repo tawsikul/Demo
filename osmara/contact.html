@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact and Getting Here | Osmara</title>
+  <meta name="description" content="How to reach Osmara Island Resort, boat times from the airport, and a form to send the reservations team a message.">
+  <meta name="theme-color" content="#0f2a30">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+
+  <!-- Fonts: Marcellus (headings) and Albert Sans (text) from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&family=Marcellus&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- ===== Header: the same on every page ===== -->
+  <header class="header">
+    <div class="wrap header__in">
+      <a class="logo" href="index.html"><img src="assets/img/logo.svg" alt="" width="34" height="34">Osmara</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="rooms.html">Rooms</a>
+        <a href="dining.html">Dining</a>
+        <a href="experiences.html">Experiences</a>
+        <a href="spa.html">Spa</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+        <a class="btn btn--small" href="booking.html">Book a stay</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head">
+      <div class="wrap">
+        <h1>Contact and getting here</h1>
+        <p class="lede">The resort boat meets every afternoon flight. Send your flight number with your booking and someone will be waiting with your name on a board.</p>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="wrap contact">
+        <div>
+          <dl>
+            <dt>Address</dt><dd>Osmara Island Resort<small>Osmara Atoll, Indian Ocean</small></dd>
+            <dt>Reservations</dt><dd>+00 000 000 0000<small>reservations@example.com</small></dd>
+            <dt>Boat from the airport jetty</dt><dd>11:00, 16:00 and 19:30<small>25 minutes, every day</small></dd>
+            <dt>Reception</dt><dd>Open day and night</dd>
+          </dl>
+          <!-- Replace map.svg with a map picture or an embedded map of your own -->
+          <figure class="photo map"><img src="assets/img/map.svg" alt="Map showing the island and the boat route from the airport" width="800" height="450" loading="lazy"></figure>
+        </div>
+        <div>
+          <!-- Front end only: connect this form to your own server or form service -->
+          <form class="card form" id="contactForm" novalidate>
+            <h2>Send a message</h2>
+            <div class="form-grid">
+              <div class="field full"><label for="cName">Your name</label><input id="cName" name="name" autocomplete="name"></div>
+              <div class="field full"><label for="cEmail">Email</label><input id="cEmail" name="email" type="email" autocomplete="email"></div>
+              <div class="field full"><label for="cMessage">Message</label><textarea id="cMessage" name="message"></textarea></div>
+            </div>
+            <button class="btn" type="submit" style="margin-top:22px">Send message</button>
+          </form>
+          <div class="card done" id="contactDone" tabindex="-1" hidden>
+            <h2>Message received</h2>
+            <p>Thank you. The reservations team replies within one day.</p>
+            <p class="muted">This is a demo form, so nothing was sent.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer: the same on every page ===== -->
+  <footer class="footer dark">
+    <div class="wrap">
+      <div class="footer__grid">
+        <div>
+          <a class="logo" href="index.html"><img src="assets/img/logo.svg" alt="" width="34" height="34">Osmara</a>
+          <p style="margin-top:14px">A small island resort of forty rooms and villas on Osmara Atoll.</p>
+        </div>
+        <div>
+          <h2>Stay</h2>
+          <ul>
+            <li><a href="rooms.html">Rooms and villas</a></li>
+            <li><a href="booking.html">Book a stay</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>On the island</h2>
+          <ul>
+            <li><a href="dining.html">Dining</a></li>
+            <li><a href="experiences.html">Experiences</a></li>
+            <li><a href="spa.html">Spa</a></li>
+            <li><a href="contact.html">Getting here</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Island letter</h2>
+          <p>Four letters a year, with offers first.</p>
+          <form class="newsletter" id="newsForm" novalidate>
+            <input id="newsEmail" type="email" autocomplete="email" placeholder="Email address" aria-label="Email address">
+            <button class="btn" type="submit">Join</button>
+          </form>
+          <p id="newsSay" role="status" style="margin-top:8px"></p>
+        </div>
+      </div>
+      <p class="footer__legal"><span>&copy; <span id="year">2026</span> Osmara Island Resort</span><span>Osmara Atoll, Indian Ocean. reservations@example.com</span></p>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

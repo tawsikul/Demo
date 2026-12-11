@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gallery | Osmara</title>
+  <meta name="description" content="Photos of the island, the rooms and the food at Osmara Island Resort.">
+  <meta name="theme-color" content="#0f2a30">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+
+  <!-- Fonts: Marcellus (headings) and Albert Sans (text) from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&family=Marcellus&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- ===== Header: the same on every page ===== -->
+  <header class="header">
+    <div class="wrap header__in">
+      <a class="logo" href="index.html"><img src="assets/img/logo.svg" alt="" width="34" height="34">Osmara</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="rooms.html">Rooms</a>
+        <a href="dining.html">Dining</a>
+        <a href="experiences.html">Experiences</a>
+        <a href="spa.html">Spa</a>
+        <a href="gallery.html" aria-current="page">Gallery</a>
+        <a href="contact.html">Contact</a>
+        <a class="btn btn--small" href="booking.html">Book a stay</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head">
+      <div class="wrap">
+        <h1>Gallery</h1>
+        <p class="lede">The island, the rooms and what is on the table. Select a photo to see it larger.</p>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="wrap">
+        <div class="chips" role="group" aria-label="Filter photos">
+          <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="chip" type="button" data-filter="island" aria-pressed="false">Island</button>
+          <button class="chip" type="button" data-filter="rooms" aria-pressed="false">Rooms</button>
+          <button class="chip" type="button" data-filter="food" aria-pressed="false">Food</button>
+        </div>
+        <!-- To add a photo: copy one <button> line, change the file name, the text and the group -->
+        <div class="gallery" id="gallery">
+          <button type="button" data-group="island"><img src="assets/img/hero.jpg" alt="A pool villa on the beach at dusk" loading="lazy" width="1024" height="683"></button>
+          <button type="button" data-group="island"><img src="assets/img/lagoon.jpg" alt="A boat between limestone islands" loading="lazy" width="1024" height="683"></button>
+          <button type="button" data-group="rooms"><img src="assets/img/room-villa.jpg" alt="Inside a Beach Villa" loading="lazy" width="1024" height="683"></button>
+          <button type="button" data-group="island"><img src="assets/img/jetty.jpg" alt="The jetty over the lagoon" loading="lazy" width="1024" height="683"></button>
+          <button type="button" data-group="food"><img src="assets/img/dining-terrace.jpg" alt="Lunch on the terrace" loading="lazy" width="1024" height="683"></button>
+          <button type="button" data-group="rooms"><img src="assets/img/room-ocean.jpg" alt="An Ocean Room with its balcony" loading="lazy" width="1024" height="683"></button>
+          <button type="button" data-group="island"><img src="assets/img/beach.jpg" alt="Loungers on the west beach" loading="lazy" width="1024" height="683"></button>
+          <button type="button" data-group="food"><img src="assets/img/dining-plate.jpg" alt="A seafood plate at Lantern" loading="lazy" width="1024" height="683"></button>
+          <button type="button" data-group="rooms"><img src="assets/img/room-suite.jpg" alt="Breakfast in a Lagoon Suite" loading="lazy" width="1024" height="683"></button>
+          <button type="button" data-group="island"><img src="assets/img/umbrellas.jpg" alt="Umbrellas on the main beach" loading="lazy" width="1024" height="683"></button>
+          <button type="button" data-group="rooms"><img src="assets/img/room-loft.jpg" alt="A Palm Loft" loading="lazy" width="1024" height="683"></button>
+          <button type="button" data-group="food"><img src="assets/img/breakfast-basket.jpg" alt="The breakfast basket" loading="lazy" width="1024" height="683"></button>
+          <button type="button" data-group="island"><img src="assets/img/stilt-house.jpg" alt="A stilt house in the lagoon" loading="lazy" width="1024" height="683"></button>
+          <button type="button" data-group="rooms"><img src="assets/img/lobby.jpg" alt="The open-sided lounge" loading="lazy" width="1024" height="683"></button>
+          <button type="button" data-group="island"><img src="assets/img/garden-pool.jpg" alt="The garden pool" loading="lazy" width="1024" height="683"></button>
+          <button type="button" data-group="rooms"><img src="assets/img/bath.jpg" alt="A villa bathroom" loading="lazy" width="1024" height="683"></button>
+          <button type="button" data-group="island"><img src="assets/img/shore.jpg" alt="The house reef from the shore" loading="lazy" width="1024" height="683"></button>
+          <button type="button" data-group="food"><img src="assets/img/breakfast.jpg" alt="Eggs at The Deck" loading="lazy" width="1024" height="683"></button>
+        </div>
+      </div>
+    </section>
+
+    <dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+      <img id="lightboxImg" src="assets/img/hero.jpg" alt="">
+      <p id="lightboxText" aria-live="polite"></p>
+      <div class="lightbox__bar">
+        <button type="button" id="lightboxPrev">Previous</button>
+        <button type="button" id="lightboxNext">Next</button>
+        <button type="button" id="lightboxClose">Close</button>
+      </div>
+    </dialog>
+  </main>
+
+  <!-- ===== Footer: the same on every page ===== -->
+  <footer class="footer dark">
+    <div class="wrap">
+      <div class="footer__grid">
+        <div>
+          <a class="logo" href="index.html"><img src="assets/img/logo.svg" alt="" width="34" height="34">Osmara</a>
+          <p style="margin-top:14px">A small island resort of forty rooms and villas on Osmara Atoll.</p>
+        </div>
+        <div>
+          <h2>Stay</h2>
+          <ul>
+            <li><a href="rooms.html">Rooms and villas</a></li>
+            <li><a href="booking.html">Book a stay</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>On the island</h2>
+          <ul>
+            <li><a href="dining.html">Dining</a></li>
+            <li><a href="experiences.html">Experiences</a></li>
+            <li><a href="spa.html">Spa</a></li>
+            <li><a href="contact.html">Getting here</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Island letter</h2>
+          <p>Four letters a year, with offers first.</p>
+          <form class="newsletter" id="newsForm" novalidate>
+            <input id="newsEmail" type="email" autocomplete="email" placeholder="Email address" aria-label="Email address">
+            <button class="btn" type="submit">Join</button>
+          </form>
+          <p id="newsSay" role="status" style="margin-top:8px"></p>
+        </div>
+      </div>
+      <p class="footer__legal"><span>&copy; <span id="year">2026</span> Osmara Island Resort</span><span>Osmara Atoll, Indian Ocean. reservations@example.com</span></p>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

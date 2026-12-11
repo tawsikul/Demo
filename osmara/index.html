@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Osmara | Island Resort and Villas</title>
+  <meta name="description" content="Osmara is a small island resort of forty rooms and villas on a quiet lagoon. See the rooms, check dates and book a stay.">
+  <meta name="theme-color" content="#0f2a30">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+
+  <!-- Fonts: Marcellus (headings) and Albert Sans (text) from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&family=Marcellus&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- ===== Header: the same on every page ===== -->
+  <header class="header">
+    <div class="wrap header__in">
+      <a class="logo" href="index.html"><img src="assets/img/logo.svg" alt="" width="34" height="34">Osmara</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="rooms.html">Rooms</a>
+        <a href="dining.html">Dining</a>
+        <a href="experiences.html">Experiences</a>
+        <a href="spa.html">Spa</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contact</a>
+        <a class="btn btn--small" href="booking.html">Book a stay</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ===== Hero ===== -->
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero__grid">
+          <div class="hero__text">
+            <h1>Forty rooms, one lagoon, no cars.</h1>
+            <p class="lede">Osmara is a small island resort where the day runs on tide times. Swim before breakfast, sleep after lunch and be on the jetty for sunset.</p>
+            <div class="hero__actions">
+              <a class="btn" href="#bookbar">Check availability</a>
+              <a class="btn btn--ghost" href="rooms.html">See the rooms</a>
+            </div>
+          </div>
+          <div class="hero__art">
+            <figure class="photo photo--main"><img src="assets/img/hero.jpg" alt="A villa with a private pool on the beach at dusk" width="1024" height="683"></figure>
+            <figure class="photo photo--small"><img src="assets/img/jetty.jpg" alt="The wooden jetty running out over the lagoon" width="1024" height="683"></figure>
+            <p class="hero__note"><b>25 minutes</b>by boat from the airport</p>
+          </div>
+        </div>
+
+        <!-- Availability bar: sends the dates to booking.html -->
+        <form class="bookbar card" id="bookbar" novalidate>
+          <div class="field"><label for="barIn">Check-in</label><input id="barIn" type="date" name="in"></div>
+          <div class="field"><label for="barOut">Check-out</label><input id="barOut" type="date" name="out"></div>
+          <div class="field"><label for="barGuests">Guests</label><select id="barGuests" name="guests"><option value="1">1 guest</option><option value="2" selected>2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option></select></div>
+          <div class="field"><label for="barRoom">Room</label><select id="barRoom" name="room" data-rooms><option value="">Any room</option></select></div>
+          <button class="btn" type="submit">Check dates</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===== Introduction ===== -->
+    <section class="section">
+      <div class="wrap">
+        <div class="intro">
+          <h2>The whole island takes twelve minutes to walk around.</h2>
+          <p class="lede">There is one path, two restaurants and a reef you can swim to from your door. Nothing on Osmara is far away, so nobody is in a hurry. Shoes are optional everywhere except the boat.</p>
+        </div>
+        <dl class="facts">
+          <div><dt>Rooms and villas</dt><dd>Forty, all a short walk from the water</dd></div>
+          <div><dt>Getting here</dt><dd>25 minutes by boat from the airport</dd></div>
+          <div><dt>Open</dt><dd>All year, calmest from November to April</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ===== Rooms preview: the first three rooms from assets/js/data.js ===== -->
+    <section class="section section--tight">
+      <div class="wrap">
+        <div class="section__head">
+          <h2>Rooms and villas</h2>
+          <a class="text-link" href="rooms.html">See all six</a>
+        </div>
+        <ul class="rooms" id="roomList" data-limit="3"></ul>
+      </div>
+    </section>
+
+    <!-- ===== Dining and spa ===== -->
+    <section class="section section--tight">
+      <div class="wrap">
+        <div class="split">
+          <figure class="photo"><img src="assets/img/dining-terrace.jpg" alt="Lunch on a terrace table above the sea" width="1024" height="683" loading="lazy"></figure>
+          <div>
+            <h2>Lunch with your feet in the sand</h2>
+            <p>The Deck serves grilled reef fish, salads from the island garden and cold coconut all day. In the evening, Lantern cooks a five-course dinner for thirty guests under the palms.</p>
+            <a class="text-link" href="dining.html">Restaurants and menus</a>
+          </div>
+        </div>
+        <div class="split split--flip">
+          <figure class="photo"><img src="assets/img/spa.jpg" alt="Frangipani flowers on a towel in the spa" width="1024" height="683" loading="lazy"></figure>
+          <div>
+            <h2>A spa built over the water</h2>
+            <p>Four treatment rooms sit on stilts at the quiet end of the island. You hear the lagoon under the floor, and the sauna has a ladder straight into the sea.</p>
+            <a class="text-link" href="spa.html">Treatments and prices</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Experiences ===== -->
+    <section class="section dark">
+      <div class="wrap">
+        <div class="section__head">
+          <h2>Days on the water</h2>
+          <p>Every trip leaves from the jetty and is led by someone who grew up on the atoll.</p>
+        </div>
+        <ul class="tiles">
+          <li class="tile"><figure class="photo"><img src="assets/img/lagoon.jpg" alt="A boat between green limestone islands" width="1024" height="683" loading="lazy"></figure><h3>Island hopping</h3><p>A day boat through the outer islands with lunch on a sandbank.</p></li>
+          <li class="tile"><figure class="photo"><img src="assets/img/stilt-house.jpg" alt="A wooden house on stilts in shallow water" width="1024" height="683" loading="lazy"></figure><h3>Stilt village visit</h3><p>Tea with a fishing family whose house stands in the lagoon.</p></li>
+          <li class="tile"><figure class="photo"><img src="assets/img/shore.jpg" alt="Clear shallow water with an island behind" width="1024" height="683" loading="lazy"></figure><h3>Reef snorkelling</h3><p>The house reef starts thirty metres from the beach. Turtles most mornings.</p></li>
+          <li class="tile"><figure class="photo"><img src="assets/img/umbrellas.jpg" alt="Sun loungers under orange umbrellas" width="1024" height="683" loading="lazy"></figure><h3>A day doing nothing</h3><p>A lounger, an umbrella and someone who brings the drinks.</p></li>
+        </ul>
+        <p style="margin-top:28px"><a class="text-link" href="experiences.html">All experiences</a></p>
+      </div>
+    </section>
+
+    <!-- ===== Offer ===== -->
+    <section class="section">
+      <div class="wrap">
+        <div class="offer">
+          <div class="offer__text">
+            <h2>Stay four nights, pay for three</h2>
+            <p>From May to October the fourth night is free in every room, and the boat transfer is included. Book direct on this site to get it.</p>
+            <a class="btn" href="booking.html">Book this offer</a>
+          </div>
+          <figure class="photo"><img src="assets/img/beach.jpg" alt="Two sun loungers on an empty white beach" width="1024" height="683" loading="lazy"></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Guest words (sample text: replace with your own reviews) ===== -->
+    <section class="section section--tight">
+      <div class="wrap">
+        <div class="section__head"><h2>What guests remember</h2></div>
+        <div class="quotes">
+          <figure class="quote"><blockquote>We planned five activities and did one. The rest of the week we just watched the water change colour.</blockquote><figcaption><b>Guest name</b>Beach Villa, March</figcaption></figure>
+          <figure class="quote"><blockquote>The staff learned our children's names on the first day and their favourite juice on the second.</blockquote><figcaption><b>Guest name</b>Lagoon Suite, July</figcaption></figure>
+          <figure class="quote"><blockquote>Dinner at Lantern was the best meal of our trip, and we ate it barefoot.</blockquote><figcaption><b>Guest name</b>Ocean Room, December</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Closing call to action ===== -->
+    <section class="cta dark">
+      <div class="wrap">
+        <h2>The boat leaves the airport jetty at four.</h2>
+        <p class="muted">Tell us your dates and we will hold a room for 24 hours while you sort out flights.</p>
+        <a class="btn" href="booking.html">Check availability</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer: the same on every page ===== -->
+  <footer class="footer dark">
+    <div class="wrap">
+      <div class="footer__grid">
+        <div>
+          <a class="logo" href="index.html"><img src="assets/img/logo.svg" alt="" width="34" height="34">Osmara</a>
+          <p style="margin-top:14px">A small island resort of forty rooms and villas on Osmara Atoll.</p>
+        </div>
+        <div>
+          <h2>Stay</h2>
+          <ul>
+            <li><a href="rooms.html">Rooms and villas</a></li>
+            <li><a href="booking.html">Book a stay</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>On the island</h2>
+          <ul>
+            <li><a href="dining.html">Dining</a></li>
+            <li><a href="experiences.html">Experiences</a></li>
+            <li><a href="spa.html">Spa</a></li>
+            <li><a href="contact.html">Getting here</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Island letter</h2>
+          <p>Four letters a year, with offers first.</p>
+          <form class="newsletter" id="newsForm" novalidate>
+            <input id="newsEmail" type="email" autocomplete="email" placeholder="Email address" aria-label="Email address">
+            <button class="btn" type="submit">Join</button>
+          </form>
+          <p id="newsSay" role="status" style="margin-top:8px"></p>
+        </div>
+      </div>
+      <p class="footer__legal"><span>&copy; <span id="year">2026</span> Osmara Island Resort</span><span>Osmara Atoll, Indian Ocean. reservations@example.com</span></p>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

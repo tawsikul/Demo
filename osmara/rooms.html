@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rooms and Villas | Osmara</title>
+  <meta name="description" content="Six kinds of rooms and villas on Osmara, from garden rooms to a private pool villa. Compare sizes, views and prices.">
+  <meta name="theme-color" content="#0f2a30">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+
+  <!-- Fonts: Marcellus (headings) and Albert Sans (text) from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&family=Marcellus&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- ===== Header: the same on every page ===== -->
+  <header class="header">
+    <div class="wrap header__in">
+      <a class="logo" href="index.html"><img src="assets/img/logo.svg" alt="" width="34" height="34">Osmara</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="rooms.html" aria-current="page">Rooms</a>
+        <a href="dining.html">Dining</a>
+        <a href="experiences.html">Experiences</a>
+        <a href="spa.html">Spa</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contact</a>
+        <a class="btn btn--small" href="booking.html">Book a stay</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head">
+      <div class="wrap">
+        <h1>Rooms and villas</h1>
+        <p class="lede">Six kinds of room, forty in all. Every one has a ceiling fan, a rain shower and a place to sit outside.</p>
+      </div>
+    </section>
+
+    <!-- The list below is drawn from assets/js/data.js -->
+    <section class="section section--tight">
+      <div class="wrap">
+        <div class="toolbar">
+          <div class="field"><label for="filterGuests">Guests</label><select id="filterGuests"><option value="0">Any number</option><option value="2">2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option></select></div>
+          <div class="field"><label for="filterSort">Sort by</label><select id="filterSort"><option value="">Our order</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option></select></div>
+        </div>
+        <ul class="rooms" id="roomList"></ul>
+        <p class="empty" id="roomEmpty" role="status" hidden>No room matches that. Choose a smaller number of guests.</p>
+      </div>
+    </section>
+
+    <!-- ===== Closing call to action ===== -->
+    <section class="cta dark">
+      <div class="wrap">
+        <h2>The boat leaves the airport jetty at four.</h2>
+        <p class="muted">Tell us your dates and we will hold a room for 24 hours while you sort out flights.</p>
+        <a class="btn" href="booking.html">Check availability</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer: the same on every page ===== -->
+  <footer class="footer dark">
+    <div class="wrap">
+      <div class="footer__grid">
+        <div>
+          <a class="logo" href="index.html"><img src="assets/img/logo.svg" alt="" width="34" height="34">Osmara</a>
+          <p style="margin-top:14px">A small island resort of forty rooms and villas on Osmara Atoll.</p>
+        </div>
+        <div>
+          <h2>Stay</h2>
+          <ul>
+            <li><a href="rooms.html">Rooms and villas</a></li>
+            <li><a href="booking.html">Book a stay</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>On the island</h2>
+          <ul>
+            <li><a href="dining.html">Dining</a></li>
+            <li><a href="experiences.html">Experiences</a></li>
+            <li><a href="spa.html">Spa</a></li>
+            <li><a href="contact.html">Getting here</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Island letter</h2>
+          <p>Four letters a year, with offers first.</p>
+          <form class="newsletter" id="newsForm" novalidate>
+            <input id="newsEmail" type="email" autocomplete="email" placeholder="Email address" aria-label="Email address">
+            <button class="btn" type="submit">Join</button>
+          </form>
+          <p id="newsSay" role="status" style="margin-top:8px"></p>
+        </div>
+      </div>
+      <p class="footer__legal"><span>&copy; <span id="year">2026</span> Osmara Island Resort</span><span>Osmara Atoll, Indian Ocean. reservations@example.com</span></p>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

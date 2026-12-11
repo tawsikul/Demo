@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dining | Osmara</title>
+  <meta name="description" content="Two restaurants on Osmara: The Deck on the beach all day and Lantern for dinner under the palms. Menus and opening hours.">
+  <meta name="theme-color" content="#0f2a30">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+
+  <!-- Fonts: Marcellus (headings) and Albert Sans (text) from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&family=Marcellus&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- ===== Header: the same on every page ===== -->
+  <header class="header">
+    <div class="wrap header__in">
+      <a class="logo" href="index.html"><img src="assets/img/logo.svg" alt="" width="34" height="34">Osmara</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="rooms.html">Rooms</a>
+        <a href="dining.html" aria-current="page">Dining</a>
+        <a href="experiences.html">Experiences</a>
+        <a href="spa.html">Spa</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contact</a>
+        <a class="btn btn--small" href="booking.html">Book a stay</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head">
+      <div class="wrap page-head--photo">
+        <div>
+          <h1>Two kitchens and a fishing boat</h1>
+          <p class="lede">Most of what you eat on Osmara was landed at the jetty that morning or picked in the island garden. The menu changes with the catch.</p>
+        </div>
+        <figure class="photo"><img src="assets/img/dining-plate.jpg" alt="A plated seafood dish with herbs" width="1024" height="683"></figure>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="split">
+          <figure class="photo"><img src="assets/img/dining-terrace.jpg" alt="A salad and sparkling water on a terrace table above the sea" width="1024" height="683" loading="lazy"></figure>
+          <div>
+            <h2>The Deck</h2>
+            <p>An open-sided restaurant on the beach, serving from breakfast until the last guest leaves. Come as you are; half the tables are in the sand.</p>
+            <ul>
+              <li><span>Breakfast</span><span>7:00 to 10:30</span></li>
+              <li><span>Lunch and snacks</span><span>12:00 to 17:00</span></li>
+              <li><span>Dinner</span><span>18:30 to 22:00</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="split split--flip">
+          <figure class="photo"><img src="assets/img/breakfast.jpg" alt="Poached eggs with asparagus for breakfast" width="1024" height="683" loading="lazy"></figure>
+          <div>
+            <h2>Lantern</h2>
+            <p>Thirty seats under the palms, lit by lanterns. One five-course menu each night, built around the day's fish, with a vegetarian menu alongside.</p>
+            <ul>
+              <li><span>Dinner</span><span>One sitting at 19:30</span></li>
+              <li><span>Closed</span><span>Mondays</span></li>
+              <li><span>Booking</span><span>By noon, at reception</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Sample menu: edit the dishes and prices here ===== -->
+    <section class="section dark">
+      <div class="wrap">
+        <div class="section__head"><h2>From The Deck this week</h2><p>A sample of the lunch menu. Prices include service.</p></div>
+        <div class="menu-cols">
+          <div>
+            <h3>From the grill</h3>
+            <ul>
+              <li><span>Reef fish of the day<small>Lime, chilli and garden herbs</small></span><b>$24</b></li>
+              <li><span>Tiger prawns<small>Garlic butter, grilled bread</small></span><b>$28</b></li>
+              <li><span>Half lobster<small>Coconut rice, green papaya salad</small></span><b>$42</b></li>
+              <li><span>Charred aubergine<small>Tamarind, peanuts, flatbread</small></span><b>$18</b></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Cold and light</h3>
+            <ul>
+              <li><span>Garden salad<small>Whatever was picked this morning</small></span><b>$14</b></li>
+              <li><span>Tuna ceviche<small>Coconut milk, lime, red onion</small></span><b>$19</b></li>
+              <li><span>Fruit plate<small>Mango, papaya, pineapple, lime</small></span><b>$11</b></li>
+              <li><span>Young coconut<small>Opened at the table</small></span><b>$6</b></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="offer">
+          <div class="offer__text">
+            <h2>Breakfast wherever you like</h2>
+            <p>On the deck, on your terrace or in a basket on the sandbank. Tell reception the night before and it will be there at the hour you choose.</p>
+            <a class="btn" href="booking.html">Add breakfast to a booking</a>
+          </div>
+          <figure class="photo"><img src="assets/img/breakfast-basket.jpg" alt="A breakfast basket with tea, fruit and pastries" width="1024" height="683" loading="lazy"></figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer: the same on every page ===== -->
+  <footer class="footer dark">
+    <div class="wrap">
+      <div class="footer__grid">
+        <div>
+          <a class="logo" href="index.html"><img src="assets/img/logo.svg" alt="" width="34" height="34">Osmara</a>
+          <p style="margin-top:14px">A small island resort of forty rooms and villas on Osmara Atoll.</p>
+        </div>
+        <div>
+          <h2>Stay</h2>
+          <ul>
+            <li><a href="rooms.html">Rooms and villas</a></li>
+            <li><a href="booking.html">Book a stay</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>On the island</h2>
+          <ul>
+            <li><a href="dining.html">Dining</a></li>
+            <li><a href="experiences.html">Experiences</a></li>
+            <li><a href="spa.html">Spa</a></li>
+            <li><a href="contact.html">Getting here</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Island letter</h2>
+          <p>Four letters a year, with offers first.</p>
+          <form class="newsletter" id="newsForm" novalidate>
+            <input id="newsEmail" type="email" autocomplete="email" placeholder="Email address" aria-label="Email address">
+            <button class="btn" type="submit">Join</button>
+          </form>
+          <p id="newsSay" role="status" style="margin-top:8px"></p>
+        </div>
+      </div>
+      <p class="footer__legal"><span>&copy; <span id="year">2026</span> Osmara Island Resort</span><span>Osmara Atoll, Indian Ocean. reservations@example.com</span></p>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
