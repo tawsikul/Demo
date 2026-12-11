@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout | Tadka</title>
+<meta name="description" content="Enter your delivery details and place your Tadka order.">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Kalam:wght@700&family=Rozha+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt="" width="36" height="36">Tadka</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <ul><li><a href="index.html">Home</a></li><li><a href="menu.html">Menu</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul>
+    </nav>
+    <a class="cart-link" href="cart.html"><span>Your order</span><span class="cart-count" aria-label="items in your order">0</span></a>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-head"><div class="wrap"><h1>Checkout</h1></div></section>
+<div class="wrap">
+  <div id="checkout-area" class="cart-layout">
+    <form id="checkout-form" novalidate>
+      <h2 style="font-size:1.6rem">Delivery details</h2>
+      <div class="field-row"><div class="field"><label for="name">Full name</label><input id="name" name="name" type="text" required data-label="full name" autocomplete="name" aria-describedby="name-error"><span class="error" id="name-error"></span></div><div class="field"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" required data-label="phone number" autocomplete="tel" aria-describedby="phone-error"><span class="error" id="phone-error"></span></div></div>
+      <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required data-label="email" autocomplete="email" aria-describedby="email-error"><span class="error" id="email-error"></span></div>
+      <div class="field"><label for="address">Street address</label><input id="address" name="address" type="text" required data-label="street address" autocomplete="street-address" aria-describedby="address-error"><span class="error" id="address-error"></span></div>
+      <div class="field-row"><div class="field"><label for="city">City</label><input id="city" name="city" type="text" required data-label="city" autocomplete="address-level2" aria-describedby="city-error"><span class="error" id="city-error"></span></div><div class="field"><label for="time">Delivery time</label><select id="time" name="time"><option>As soon as possible</option><option>In 1 hour</option><option>In 2 hours</option></select></div></div>
+      <div class="field"><label for="note">Note for the kitchen or rider (optional)</label><textarea id="note" name="note" rows="3"></textarea></div>
+      <fieldset class="option-group pay-options"><legend>How do you want to pay?</legend>
+        <label class="option"><input type="radio" name="pay" value="cash" checked><span>Cash on delivery</span></label>
+        <label class="option"><input type="radio" name="pay" value="card"><span>Card on delivery</span></label>
+      </fieldset>
+      <button class="btn btn--primary btn--block" type="submit">Place order</button>
+    </form>
+    <aside class="summary" aria-label="Order summary">
+      <h2>Your order</h2>
+      <div class="summary-row"><span>Items</span><span id="co-items">0</span></div>
+      <div class="summary-row summary-row--total"><span>Total with delivery</span><span id="co-total">$0.00</span></div>
+      <a class="btn btn--ghost btn--block mt-l" href="cart.html">Change your order</a>
+    </aside>
+  </div>
+  <section id="order-placed" class="confirm" tabindex="-1" hidden>
+    <div class="tick" aria-hidden="true">✓</div>
+    <h2>Order placed</h2>
+    <p style="margin-inline:auto">We have started cooking. You will get a call when the rider leaves the kitchen.</p>
+    <a class="btn btn--primary" href="index.html">Back to home</a>
+  </section>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt="" width="36" height="36">Tadka</a>
+        <p>Home-style cooking from our kitchen to your door, every day from 11am to 11pm.</p>
+      </div>
+      <div><h3>Order</h3><ul><li><a href="menu.html">Full menu</a></li><li><a href="cart.html">Your order</a></li><li><a href="checkout.html">Checkout</a></li></ul></div>
+      <div><h3>Restaurant</h3><ul><li><a href="about.html">Our story</a></li><li><a href="contact.html">Contact and hours</a></li><li><a href="contact.html#book">Book a table</a></li></ul></div>
+      <div><h3>Visit</h3><ul><li>24 Market Street</li><li>Open daily, 11am–11pm</li><li><a href="tel:+10000000000">+1 000 000 0000</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 Tadka. All rights reserved.</span><span>Made with the Tadka template.</span></div>
+  </div>
+</footer>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
