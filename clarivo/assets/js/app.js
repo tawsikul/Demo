@@ -1,8 +1,8 @@
 /* ==========================================================================
-   Clarivo - AI & SaaS Startup HTML Template, version 1.0.0
+   Clarivo - AI Support Agent & SaaS HTML Template, version 1.0.0
    Plain JavaScript. No libraries.
 
-   1 Helpers            5 Ask demo (home page)     9 Dashboard
+   1 Helpers            5 Chat demo, calculator    9 Inbox dashboard
    2 Theme and colour   6 Small controls
    3 Header             7 Forms
    4 Charts             8 Countdown
@@ -344,106 +344,187 @@
     try { chart(host, JSON.parse(host.dataset.chart)); } catch (e) { /* bad JSON: leave the box empty */ }
   });
 
-  /* ---------- 5. Ask demo (home page) ----------
-     Sample questions and answers. All numbers are made up for the demo.
-     Add a question by copying one block. "keys" are the words that pick it
-     when a visitor types their own question.                                */
-  const WEEKS = ["6 Apr", "13 Apr", "20 Apr", "27 Apr", "4 May", "11 May", "18 May", "25 May", "1 Jun", "8 Jun", "15 Jun", "22 Jun", "29 Jun"];
-  const ANSWERS = [
-    {
-      id: "revenue",
-      keys: ["revenue", "sales", "quarter", "money", "income", "earn"],
-      title: "Revenue is $184,200 this quarter, up 12% on last quarter.",
-      note: "Most of the rise came in the last four weeks.",
-      chart: { type: "line", money: true, rowHead: "Week starting", label: "Weekly revenue, this quarter against last quarter", labels: WEEKS, series: [
-        { name: "This quarter", color: "var(--c1)", values: [12100, 12800, 12400, 13300, 13000, 13900, 14200, 13800, 14600, 15200, 15800, 16300, 16800] },
-        { name: "Last quarter", quiet: true, values: [12300, 12500, 12200, 12700, 12600, 12400, 12900, 12800, 12600, 12900, 12700, 13000, 12900] }] },
-      proof: [["Tables", "orders, refunds"], ["Filter", "paid orders, 1 Apr to 30 Jun"], ["Rows read", "48,210"]]
-    },
-    {
-      id: "plans",
-      keys: ["plan", "price", "pricing", "tier", "most money"],
-      title: "The Team plan brings in $96,400, just over half of all revenue.",
-      note: "Starter has the most customers, but they pay less each.",
-      chart: { type: "rows", money: true, rowHead: "Plan", label: "Revenue by plan this quarter", labels: ["Team", "Starter", "Business"], series: [
-        { name: "Revenue", color: "var(--c1)", values: [96400, 51600, 36200] }] },
-      proof: [["Tables", "orders, plans"], ["Filter", "paid orders, this quarter"], ["Rows read", "48,210"]]
-    },
-    {
-      id: "signups",
-      keys: ["signup", "sign up", "come from", "channel", "source", "new customers", "traffic"],
-      title: "Search brings the most new signups: 412 of 1,078 this month.",
-      note: "Referrals come second with 268. Paid ads bring the fewest.",
-      chart: { type: "bars", rowHead: "Channel", label: "New signups by channel this month", labels: ["Search", "Referrals", "Social", "Email", "Ads"], series: [
-        { name: "Signups", color: "var(--c1)", values: [412, 268, 190, 121, 87] }] },
-      proof: [["Tables", "accounts, visits"], ["Filter", "created in June"], ["Rows read", "1,078"]]
-    },
-    {
-      id: "churn",
-      keys: ["churn", "left", "leave", "cancel", "lost"],
-      title: "31 customers left in June, the lowest in six months.",
-      note: "That is down from 44 in January.",
-      chart: { type: "bars", rowHead: "Month", label: "Customers who left, by month", labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"], series: [
-        { name: "Customers who left", color: "var(--c2)", values: [44, 41, 39, 36, 35, 31] }] },
-      proof: [["Tables", "subscriptions"], ["Filter", "ended, 1 Jan to 30 Jun"], ["Rows read", "226"]]
+  /* ---------- 5. Chat demo, tone, price calculator, help search ----------
+     The chat answers four sample questions. Everything in it is made up for
+     the demo. Add a question by copying one block in CHATS, then add a
+     button with the same data-chat-pick to index.html.                      */
+  const ICON_CHECK = "M5 12.5l4.5 4.5L19 7.5";
+  const ICON_PERSON = "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20c.8-3.4 3.8-5.5 7.5-5.5s6.7 2.1 7.5 5.5";
+  const ICON_CLOCK = "M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM12 7.5V12l3 2";
+  const ICON_DOC = "M6 3h8l4 4v14H6zM14 3v4h4";
+  const STATE_ICONS = { good: ICON_CHECK, me: ICON_PERSON, wait: ICON_CLOCK, warn: ICON_CLOCK };
+
+  function stateEl(kind, text) {
+    const s = document.createElement("span");
+    s.className = "state state-" + kind;
+    s.appendChild(icon(STATE_ICONS[kind] || ICON_CHECK));
+    s.appendChild(document.createTextNode(text));
+    return s;
+  }
+  function bubble(log, cls, paras, cites, label) {
+    const m = document.createElement("div");
+    m.className = "msg " + cls + (calm ? "" : " is-new");
+    if (label) {
+      const l = document.createElement("small");
+      l.className = "msg-label";
+      l.textContent = label;
+      m.appendChild(l);
     }
+    [].concat(paras).forEach((t) => {
+      const p = document.createElement("p");
+      p.textContent = t;
+      m.appendChild(p);
+    });
+    if (cites && cites.length) {
+      const c = document.createElement("div");
+      c.className = "cite";
+      cites.forEach((t) => {
+        const s = document.createElement("span");
+        s.appendChild(icon(ICON_DOC));
+        s.appendChild(document.createTextNode(t));
+        c.appendChild(s);
+      });
+      m.appendChild(c);
+    }
+    log.appendChild(m);
+    log.scrollTop = log.scrollHeight;
+    return m;
+  }
+  function note(log, kind, text) {
+    const n = document.createElement("div");
+    n.className = "msg-note" + (calm ? "" : " is-new");
+    n.appendChild(stateEl(kind, text));
+    log.appendChild(n);
+    log.scrollTop = log.scrollHeight;
+  }
+
+  const CHATS = [
+    { id: "order", keys: ["order", "where is", "track", "deliver", "arrive", "package"],
+      q: "Where is my order #4182?",
+      a: ["Your order #4182 left our warehouse on Tuesday and is with the courier now.", "It should arrive by Friday. The tracking link is in your confirmation email."],
+      cite: ["Order lookup", "Shipping policy"], end: ["good", "Resolved by Clarivo"] },
+    { id: "plan", keys: ["plan", "yearly", "annual", "upgrade", "switch", "downgrade"],
+      q: "Can I switch to the yearly plan?",
+      a: ["Yes. On the yearly plan you pay for 10 months and get 12.", "I can switch it for you now, or you can do it in Settings, then Billing."],
+      cite: ["Billing: change plan"], end: ["good", "Resolved by Clarivo"] },
+    { id: "charge", keys: ["charged", "twice", "refund", "double", "money back", "payment"],
+      q: "I was charged twice this month.",
+      a: ["Sorry about that. I can see two payments of $49 on 3 June, so you are owed a refund.", "Refunds are handled by our billing team. I have passed this to Sam with the details, so you will not need to explain it again."],
+      cite: ["Payment lookup", "Refund rules"], end: ["me", "Handed to Sam, Billing"] },
+    { id: "ship", keys: ["ship", "canada", "abroad", "international", "country", "shipping"],
+      q: "Do you ship to Canada?",
+      a: ["We do. Orders to Canada take 5 to 8 working days, and shipping is free over $60.", "Import fees are included in the price at checkout, so there is nothing extra to pay on delivery."],
+      cite: ["Shipping policy"], end: ["good", "Resolved by Clarivo"] }
   ];
 
-  const ask = $("[data-ask]");
-  if (ask) {
-    const out = $("[data-ask-answer]", ask);
-    const picks = $$("[data-ask-pick]", ask);
-    const form = $("form", ask);
+  const chat = $("[data-chat]");
+  if (chat) {
+    const log = $("[data-chat-log]", chat);
+    const head = $("[data-chat-state]", chat);
+    const picks = $$("[data-chat-pick]");
+    const form = $("form", chat);
     const input = $("input", form);
-    let timer = null;
+    let timers = [];
+    const later = (fn, ms) => { if (calm) fn(); else timers.push(setTimeout(fn, ms)); };
+    const setHead = (kind, text) => { head.textContent = ""; head.appendChild(stateEl(kind, text)); head.className = "state state-" + kind; };
 
-    const render = (a) => {
-      out.textContent = "";
-      const h = document.createElement("h3");
-      h.textContent = a.title;
-      const p = document.createElement("p");
-      p.textContent = a.note;
-      out.appendChild(h);
-      out.appendChild(p);
-      if (a.chart) {
-        const box = document.createElement("div");
-        out.appendChild(box);
-        chart(box, a.chart);
-        const dl = document.createElement("dl");
-        dl.className = "proof";
-        a.proof.forEach((pair) => {
-          const row = document.createElement("div");
-          const dt = document.createElement("dt");
-          dt.textContent = pair[0];
-          const dd = document.createElement("dd");
-          dd.textContent = pair[1];
-          row.appendChild(dt);
-          row.appendChild(dd);
-          dl.appendChild(row);
-        });
-        out.appendChild(dl);
-      }
-      out.classList.remove("is-busy");
-    };
-    const answer = (a, typed) => {
-      picks.forEach((b) => b.setAttribute("aria-pressed", String(!!a.id && b.dataset.askPick === a.id)));
-      if (!typed && a.id) input.value = $("[data-ask-pick='" + a.id + "']", ask).textContent.trim();
-      clearTimeout(timer);
-      if (calm) { render(a); return; }
-      out.classList.add("is-busy");
-      timer = setTimeout(() => render(a), 320);
+    const play = (c, typed) => {
+      timers.forEach(clearTimeout);
+      timers = [];
+      log.textContent = "";
+      picks.forEach((b) => b.setAttribute("aria-pressed", String(!!c.id && b.dataset.chatPick === c.id)));
+      bubble(log, "msg-me", typed || c.q);
+      setHead("wait", "Answering");
+      const dots = document.createElement("div");
+      dots.className = "msg msg-ai typing";
+      dots.setAttribute("aria-label", "Clarivo is typing");
+      dots.innerHTML = "<i></i><i></i><i></i>";
+      later(() => { log.appendChild(dots); log.scrollTop = log.scrollHeight; }, 250);
+      later(() => {
+        dots.remove();
+        bubble(log, "msg-ai", c.a, c.cite);
+      }, 1100);
+      later(() => { note(log, c.end[0], c.end[1]); setHead(c.end[0], c.end[1]); }, 1500);
     };
 
     picks.forEach((btn) => btn.addEventListener("click", () => {
-      answer(ANSWERS.filter((a) => a.id === btn.dataset.askPick)[0]);
+      play(CHATS.filter((c) => c.id === btn.dataset.chatPick)[0]);
     }));
     form.addEventListener("submit", (e) => {
       e.preventDefault();
-      const text = input.value.toLowerCase();
-      const hit = ANSWERS.filter((a) => a.keys.some((k) => text.indexOf(k) > -1))[0];
-      answer(hit || { title: "This demo knows four questions.", note: "Pick one from the list, or ask about revenue, plans, signups or customers who left." }, true);
+      const text = input.value.trim();
+      if (!text) { input.focus(); return; }
+      const low = text.toLowerCase();
+      const hit = CHATS.filter((c) => c.keys.some((k) => low.indexOf(k) > -1))[0];
+      play(hit || { a: ["I am a demo, so I only know four questions.", "Try one of the questions under this window, or ask about an order, a plan, a refund or shipping."], cite: [], end: ["wait", "Demo answer"] }, text);
+      input.value = "";
     });
-    render(ANSWERS[0]);
+    play(CHATS[0]);
+  }
+
+  /* Tone picker: buttons with data-tone-text swap the sample reply */
+  $$("[data-tone]").forEach((box) => {
+    const out = $("[data-tone-out]", box);
+    const btns = $$("[data-tone-text]", box);
+    btns.forEach((btn) => btn.addEventListener("click", () => {
+      btns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      out.textContent = btn.dataset.toneText;
+    }));
+  });
+
+  /* Price calculator: each .plan has data-base, data-incl and data-rate */
+  $$("[data-calc]").forEach((box) => {
+    const range = $("input[type='range']", box);
+    const shown = $("[data-calc-val]", box);
+    const fit = $("[data-calc-fit]", box);
+    const plans = $$(".plan[data-base]", box);
+    const money = (v) => "$" + whole(v);
+    const update = () => {
+      const v = Number(range.value);
+      shown.textContent = whole(v);
+      range.setAttribute("aria-valuetext", whole(v) + " conversations a month");
+      let best = null;
+      plans.forEach((p) => {
+        const cost = Number(p.dataset.base) + Math.max(0, v - Number(p.dataset.incl)) * Number(p.dataset.rate);
+        p._cost = cost;
+        $(".est", p).textContent = "About " + money(cost) + " a month at this volume";
+        if (!best || cost < best._cost) best = p;
+      });
+      plans.forEach((p) => {
+        const on = p === best;
+        p.classList.toggle("is-fit", on);
+        const tag = $(".tag", p);
+        if (tag) tag.hidden = !on;
+      });
+      fit.textContent = "";
+      const b = document.createElement("b");
+      b.textContent = $("h3", best).firstChild.textContent.trim();
+      fit.appendChild(b);
+      fit.appendChild(document.createTextNode(" is the best fit: about " + money(best._cost) + " a month."));
+    };
+    range.addEventListener("input", update);
+    update();
+  });
+
+  /* Help centre search */
+  const help = $("[data-help]");
+  if (help) {
+    const items = $$(".help-group li");
+    const groups = $$(".help-group");
+    const empty = $("[data-help-empty]");
+    const count = $("[data-help-count]");
+    help.addEventListener("input", () => {
+      const q = help.value.trim().toLowerCase();
+      let shown = 0;
+      items.forEach((li) => {
+        const ok = !q || li.textContent.toLowerCase().indexOf(q) > -1;
+        li.hidden = !ok;
+        if (ok) shown += 1;
+      });
+      groups.forEach((g) => { g.hidden = !$$("li", g).some((li) => !li.hidden); });
+      empty.hidden = shown > 0;
+      count.textContent = q ? shown + (shown === 1 ? " article matches" : " articles match") : items.length + " articles";
+    });
   }
 
   /* ---------- 6. Small controls ---------- */
@@ -489,16 +570,6 @@
         if (ok) shown += 1;
       });
       if (count) count.textContent = "Showing " + shown + (shown === 1 ? " entry" : " entries");
-    }));
-  });
-
-  /* Monthly and yearly prices */
-  $$("[data-bill]").forEach((box) => {
-    const btns = $$("[data-bill-set]", box);
-    btns.forEach((btn) => btn.addEventListener("click", () => {
-      btns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-      const key = btn.dataset.billSet === "year" ? "y" : "m";
-      $$("[data-m]", box).forEach((el) => { el.textContent = el.dataset[key]; });
     }));
   });
 
@@ -586,7 +657,7 @@
     tick();
   });
 
-  /* ---------- 9. Dashboard ---------- */
+  /* ---------- 9. Inbox dashboard ---------- */
   const dash = $("[data-dash]");
   if (dash) {
     /* Side menu on small screens */
@@ -602,52 +673,42 @@
 
     /* Demo numbers. Replace makeData() with a call to your own API. */
     const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-    const FIXED = {
-      7:  { customers: [86, 9], users: [3412, 2], left: [7, -2] },
-      30: { customers: [371, 14], users: [3412, 6], left: [31, -4] },
-      90: { customers: [1078, 11], users: [3412, 15], left: [102, 6] }
-    };
+    const FIXED = { 7: { reply: "4 sec", replyWas: 5 }, 30: { reply: "5 sec", replyWas: 7 }, 90: { reply: "6 sec", replyWas: 11 } };
     function makeData(days) {
       let seed = days * 7919;
       const rand = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
-      const run = (base, growth) => {
-        const out = [];
-        for (let i = 0; i < days; i += 1) out.push(Math.round(base * (1 + (growth * i) / days) * (0.95 + rand() * 0.1)));
-        return out;
-      };
-      const labels = [];
+      const labels = [], ai = [], team = [];
       const end = new Date(2026, 5, 30);
       for (let i = days - 1; i >= 0; i -= 1) {
         const d = new Date(end);
         d.setDate(end.getDate() - i);
         labels.push(d.getDate() + " " + MONTHS[d.getMonth()]);
+        const k = (days - i) / days;
+        ai.push(Math.round(310 * (1 + 0.18 * k) * (0.93 + rand() * 0.14)));
+        team.push(Math.round(120 * (1 - 0.25 * k) * (0.9 + rand() * 0.2)));
       }
-      return { labels: labels, now: run(2100, 0.22), before: run(1880, 0.05), channels: [412, 268, 190, 121, 87].map((v) => Math.round((v * days) / 30)) };
+      return { labels: labels, ai: ai, team: team };
     }
-
     const sum = (list) => list.reduce((a, b) => a + b, 0);
-    function tile(name, value, change, goodWhenUp, unit) {
+    function tile(name, value, text, good) {
       const box = $("[data-tile='" + name + "']", dash);
       $("b", box).textContent = value;
       const delta = $(".delta", box);
-      const up = change >= 0;
-      delta.className = "delta " + (up === goodWhenUp ? "is-good" : "is-bad");
+      delta.className = "delta " + (good ? "is-good" : "is-bad");
       delta.textContent = "";
-      delta.appendChild(icon(up ? ARROW_UP : ARROW_DOWN));
-      delta.appendChild(document.createTextNode(Math.abs(change) + unit + (up ? " more" : " fewer") + " than before"));
+      delta.appendChild(icon(text.up ? ARROW_UP : ARROW_DOWN));
+      delta.appendChild(document.createTextNode(text.words));
     }
     function setRange(days) {
       const d = makeData(days);
-      const fixed = FIXED[days];
-      const revenue = sum(d.now), before = sum(d.before);
-      tile("revenue", "$" + whole(revenue), Math.round(((revenue - before) / before) * 100), true, "%");
-      tile("customers", whole(fixed.customers[0]), fixed.customers[1], true, "%");
-      tile("users", whole(fixed.users[0]), fixed.users[1], true, "%");
-      tile("left", whole(fixed.left[0]), fixed.left[1], false, "");
-      chart($("[data-dash-chart='revenue']", dash), { type: "line", money: true, rowHead: "Day", label: "Revenue each day for the last " + days + " days, against the period before", labels: d.labels, series: [
-        { name: "This period", color: "var(--c1)", values: d.now }, { name: "Period before", quiet: true, values: d.before }] });
-      chart($("[data-dash-chart='channels']", dash), { type: "bars", rowHead: "Channel", label: "New signups by channel", labels: ["Search", "Referrals", "Social", "Email", "Ads"], series: [
-        { name: "Signups", color: "var(--c1)", values: d.channels }] });
+      const total = sum(d.ai) + sum(d.team);
+      const share = Math.round((sum(d.ai) / total) * 100);
+      tile("total", whole(total), { up: true, words: "Up 9% on the period before" }, true);
+      tile("ai", share + "%", { up: true, words: "Up 6 points on the period before" }, true);
+      tile("team", whole(sum(d.team)), { up: false, words: "Down 14% on the period before" }, true);
+      tile("reply", FIXED[days].reply, { up: false, words: FIXED[days].replyWas + " sec in the period before" }, true);
+      chart($("[data-dash-chart]", dash), { type: "line", rowHead: "Day", label: "Conversations each day for the last " + days + " days: resolved by Clarivo against handed to your team", labels: d.labels, series: [
+        { name: "Resolved by Clarivo", color: "var(--c1)", values: d.ai }, { name: "Handed to your team", color: "var(--c2)", values: d.team }] });
     }
     const ranges = $$("[data-range]", dash);
     ranges.forEach((btn) => btn.addEventListener("click", () => {
@@ -656,34 +717,105 @@
     }));
     setRange(30);
 
-    /* Table: search and sort */
-    const table = $("[data-table]", dash);
-    if (table) {
-      const body = table.tBodies[0];
-      const rows = Array.from(body.rows);
-      const empty = $("[data-empty]", dash);
-      const search = $("[data-search]", dash);
-      search.addEventListener("input", () => {
-        const q = search.value.trim().toLowerCase();
-        let shown = 0;
-        rows.forEach((r) => {
-          const ok = r.textContent.toLowerCase().indexOf(q) > -1;
-          r.hidden = !ok;
-          if (ok) shown += 1;
-        });
-        empty.hidden = shown > 0;
+    /* Conversations. Replace this list with your own data. */
+    const CONVS = [
+      { name: "Lena Fischer", time: "2 min", status: "team", topic: "Billing", msgs: [["c", "I was charged twice this month."], ["ai", "Sorry about that. I can see two payments of $49 on 3 June. I have passed this to the billing team with the details."]] },
+      { name: "Omar Haddad", time: "6 min", status: "ai", topic: "Orders", msgs: [["c", "Where is my order #4182?"], ["ai", "It left our warehouse on Tuesday and should arrive by Friday."], ["c", "Great, thanks!"]] },
+      { name: "Grace Liu", time: "14 min", status: "team", topic: "Account", msgs: [["c", "Please delete my account and all my data."], ["ai", "I can help start that. For your safety a person on our team confirms account deletions. They will reply within a few hours."]] },
+      { name: "Mateo Rossi", time: "21 min", status: "ai", topic: "Shipping", msgs: [["c", "Do you ship to Canada?"], ["ai", "We do. Orders to Canada take 5 to 8 working days, and shipping is free over $60."]] },
+      { name: "Aisha Bello", time: "38 min", status: "wait", topic: "Product", msgs: [["c", "Does the large size come in green?"], ["ai", "Yes, the large size comes in green. Would you like a link to it?"]] },
+      { name: "Noah Kim", time: "1 h", status: "ai", topic: "Billing", msgs: [["c", "Can I switch to the yearly plan?"], ["ai", "Done. You are now on the yearly plan and the new price starts on your next bill."]] },
+      { name: "Sofia Novak", time: "2 h", status: "team", topic: "Bug", msgs: [["c", "The app logs me out every few minutes."], ["ai", "Thanks for telling us. I could not fix this from here, so I have sent it to the support team with your device details."]] },
+      { name: "Daniel Okoye", time: "3 h", status: "ai", topic: "Orders", msgs: [["c", "How do I return a jacket?"], ["ai", "You have 30 days. I have emailed you a free return label."]] }
+    ];
+    const STATUS = {
+      ai: ["good", "Resolved by Clarivo"],
+      team: ["warn", "Needs your team"],
+      wait: ["wait", "Waiting for the customer"],
+      me: ["me", "Assigned to you"]
+    };
+    const initials = (n) => n.split(" ").map((w) => w[0]).join("");
+    const list = $("[data-inbox-list]", dash);
+    const thread = $("[data-thread]", dash);
+    const tLog = $("[data-chat-log]", thread);
+    const tName = $("[data-thread-name]", thread);
+    const tMeta = $("[data-thread-meta]", thread);
+    const take = $("[data-take]", thread);
+    const reply = $("form", thread);
+    const empty = $("[data-inbox-empty]", dash);
+    let current = 0, filter = "all";
+
+    function drawList() {
+      list.textContent = "";
+      let shown = 0;
+      CONVS.forEach((c, i) => {
+        const ok = filter === "all" || (filter === "team" ? c.status === "team" || c.status === "me" : c.status === filter);
+        if (!ok) return;
+        shown += 1;
+        const li = document.createElement("li");
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "conv";
+        b.setAttribute("aria-current", String(i === current));
+        const av = document.createElement("span");
+        av.className = "avatar";
+        av.setAttribute("aria-hidden", "true");
+        av.textContent = initials(c.name);
+        const nm = document.createElement("b");
+        nm.textContent = c.name;
+        const tm = document.createElement("time");
+        tm.textContent = c.time;
+        const pv = document.createElement("p");
+        pv.textContent = c.msgs[c.msgs.length - 1][1];
+        b.appendChild(av); b.appendChild(nm); b.appendChild(tm); b.appendChild(pv);
+        b.appendChild(stateEl(STATUS[c.status][0], STATUS[c.status][1]));
+        b.addEventListener("click", () => { current = i; drawList(); drawThread(); });
+        li.appendChild(b);
+        list.appendChild(li);
       });
-      const sorters = $$("thead button", table);
-      sorters.forEach((btn) => btn.addEventListener("click", () => {
-        const col = Number(btn.dataset.sort);
-        const dir = btn.dataset.dir === "asc" ? "desc" : "asc";
-        sorters.forEach((b) => { delete b.dataset.dir; b.parentNode.removeAttribute("aria-sort"); });
-        btn.dataset.dir = dir;
-        btn.parentNode.setAttribute("aria-sort", dir === "asc" ? "ascending" : "descending");
-        const key = (r) => { const c = r.cells[col]; return c.dataset.v ? Number(c.dataset.v) : c.textContent.trim().toLowerCase(); };
-        rows.sort((a, b) => { const x = key(a), y = key(b); return (x > y ? 1 : x < y ? -1 : 0) * (dir === "asc" ? 1 : -1); });
-        rows.forEach((r) => body.appendChild(r));
-      }));
+      empty.hidden = shown > 0;
     }
+    function drawThread() {
+      const c = CONVS[current];
+      tName.textContent = c.name;
+      tMeta.textContent = "";
+      tMeta.appendChild(document.createTextNode(c.topic + " · "));
+      tMeta.appendChild(stateEl(STATUS[c.status][0], STATUS[c.status][1]));
+      tLog.textContent = "";
+      c.msgs.forEach((m) => {
+        const who = m[0] === "c" ? null : m[0] === "ai" ? "Clarivo" : "You";
+        const el = bubble(tLog, m[0] === "c" ? "msg-ai" : "msg-me", m[1], null, who);
+        el.classList.remove("is-new");
+      });
+      const mine = c.status === "me";
+      take.disabled = mine;
+      take.textContent = mine ? "Assigned to you" : "Take over";
+    }
+    take.addEventListener("click", () => {
+      CONVS[current].status = "me";
+      drawList();
+      drawThread();
+      $("input", reply).focus();
+    });
+    reply.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const field = $("input", reply);
+      const text = field.value.trim();
+      if (!text) { field.focus(); return; }
+      const c = CONVS[current];
+      c.msgs.push(["me", text]);
+      if (c.status !== "me") c.status = "me";
+      field.value = "";
+      drawList();
+      drawThread();
+    });
+    const chips = $$("[data-inbox-filter]", dash);
+    chips.forEach((btn) => btn.addEventListener("click", () => {
+      chips.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      filter = btn.dataset.inboxFilter;
+      drawList();
+    }));
+    drawList();
+    drawThread();
   }
 })();

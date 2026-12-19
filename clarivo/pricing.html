@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pricing - Clarivo</title>
-  <meta name="description" content="Clarivo plans and prices. Every plan starts with a 14-day free trial.">
+  <meta name="description" content="Clarivo plans and prices. Pay for AI answers, not for seats.">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
   <!-- Sets light or dark mode and the brand colour before the page is drawn -->
   <script>
@@ -27,80 +27,86 @@
 <!-- ===== Header ===== -->
 <header class="site-head">
   <div class="wrap">
-    <a class="logo" href="index.html" aria-label="Clarivo home"><svg viewBox="0 0 26 26" fill="currentColor" aria-hidden="true"><rect x="2" y="13" width="6" height="11" rx="2"/><rect x="10" y="7" width="6" height="17" rx="2"/><rect x="18" y="2" width="6" height="22" rx="2"/></svg>Clarivo</a>
-    <nav class="nav" aria-label="Main"><a href="features.html">Product</a><a href="pricing.html" aria-current="page">Pricing</a><a href="blog.html">Blog</a><a href="changelog.html">Changelog</a></nav>
+    <a class="logo" href="index.html" aria-label="Clarivo home"><svg viewBox="0 0 28 28" fill="currentColor" aria-hidden="true"><path d="M5 3h18a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H12l-6 5v-5H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z"/><path d="M14 6.5l1.4 3.6 3.6 1.4-3.6 1.4L14 16.5l-1.4-3.6L9 11.5l3.6-1.4z" fill="var(--logo-spark, #fff)"/></svg>Clarivo</a>
+    <nav class="nav" aria-label="Main"><a href="features.html">Product</a><a href="pricing.html" aria-current="page">Pricing</a><a href="help.html">Help center</a><a href="blog.html">Blog</a></nav>
     <div class="head-tools">
       <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch between light and dark mode"><svg class="ico ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5z"/></svg><svg class="ico ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></svg></button>
       <a class="signin" href="signin.html">Sign in</a>
-      <a class="btn btn-small" href="signup.html">Start free</a>
+      <a class="btn btn-small" href="signup.html">Try it free</a>
       <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Menu"><svg class="ico ico-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="ico ico-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
   </div>
   <nav class="mobile-nav wrap" id="mobile-nav" aria-label="Mobile">
-    <a href="features.html">Product</a><a href="pricing.html" aria-current="page">Pricing</a><a href="blog.html">Blog</a><a href="changelog.html">Changelog</a><a href="signin.html">Sign in</a>
-    <a class="btn btn-wide" href="signup.html">Start free</a>
+    <a href="features.html">Product</a><a href="pricing.html" aria-current="page">Pricing</a><a href="help.html">Help center</a><a href="blog.html">Blog</a><a href="changelog.html">Changelog</a><a href="signin.html">Sign in</a>
+    <a class="btn btn-wide" href="signup.html">Try it free</a>
   </nav>
 </header>
 
 <main id="main">
 
-<section class="page-head">
+<section class="page-head page-head-center">
   <div class="wrap">
-    <h1>Pick a plan. Change it any time.</h1>
-    <p class="lead">Every plan starts with a 14-day free trial. No card needed until you decide to stay.</p>
+    <h1>Pay for answers, not for seats</h1>
+    <p class="lead">Every plan starts with a 14-day free trial and 100 AI answers. Move the slider to see what you would pay.</p>
   </div>
 </section>
 
-<!-- ===== Plans ===== -->
 <section class="section" style="padding-top:0">
   <div class="wrap">
-    <div data-bill>
-      <div class="bill">
-        <div class="chips" role="group" aria-label="Billing period">
-          <button class="chip" type="button" data-bill-set="month" aria-pressed="true">Monthly</button>
-          <button class="chip" type="button" data-bill-set="year" aria-pressed="false">Yearly</button>
+    <div data-calc>
+      <div class="calc">
+        <div class="calc-top">
+          <label for="calc-range">Conversations a month</label>
+          <output for="calc-range" data-calc-val>1,500</output>
         </div>
-        <span class="fine">Yearly saves about 16%.</span>
+        <div>
+          <input class="range" id="calc-range" type="range" min="100" max="12000" step="100" value="1500">
+          <div class="calc-scale" aria-hidden="true"><span>100</span><span>12,000</span></div>
+        </div>
+        <p class="calc-out" data-calc-fit aria-live="polite"></p>
       </div>
       <div class="plans">
-      <div class="plan">
-        <h3>Starter</h3>
-        <p>For one person or a small team getting their first answers.</p>
-        <div class="price"><b data-m="$19" data-y="$16">$19</b><span>a month</span></div>
-        <p class="fine" data-m="Billed every month" data-y="$192 billed once a year">Billed every month</p>
-        <a class="btn btn-line btn-wide" href="signup.html">Start free</a>
+      <div class="plan" data-base="29" data-incl="300" data-rate="0.3">
+        <h3>Starter<span class="tag" hidden>Best fit</span></h3>
+        <p>For a small shop answering on one channel.</p>
+        <div class="price"><b>$29</b><span>a month</span></div>
+        <p class="fine">300 AI answers included, then $0.30 each</p>
+        <p class="est" aria-live="polite"></p>
+        <a class="btn btn-wide" href="signup.html">Start free</a>
         <ul class="ticks">
-          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>200 questions a month</li>
-          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>2 data sources</li>
-          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>3 seats</li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Website chat</li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>2 team seats</li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Help center and PDF sources</li>
           <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Email support</li>
         </ul>
       </div>
-      <div class="plan plan-main">
-        <h3>Team<span class="tag">Most picked</span></h3>
-        <p>For growing teams that ask every day and share what they find.</p>
-        <div class="price"><b data-m="$49" data-y="$41">$49</b><span>a month</span></div>
-        <p class="fine" data-m="Billed every month" data-y="$492 billed once a year">Billed every month</p>
+      <div class="plan" data-base="99" data-incl="1500" data-rate="0.2">
+        <h3>Growth<span class="tag" hidden>Best fit</span></h3>
+        <p>For teams that want every channel and actions.</p>
+        <div class="price"><b>$99</b><span>a month</span></div>
+        <p class="fine">1,500 AI answers included, then $0.20 each</p>
+        <p class="est" aria-live="polite"></p>
         <a class="btn btn-wide" href="signup.html">Start free</a>
         <ul class="ticks">
-          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>2,000 questions a month</li>
-          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>10 data sources</li>
-          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>15 seats</li>
-          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Scheduled answers and alerts</li>
-          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Roles and permissions</li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Chat, email, WhatsApp and Instagram</li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>10 team seats</li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Actions: orders, billing, returns</li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Hand-over rules</li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Reports</li>
         </ul>
       </div>
-      <div class="plan">
-        <h3>Business</h3>
-        <p>For companies that need control, single sign-on and fast help.</p>
-        <div class="price"><b data-m="$129" data-y="$108">$129</b><span>a month</span></div>
-        <p class="fine" data-m="Billed every month" data-y="$1,296 billed once a year">Billed every month</p>
-        <a class="btn btn-line btn-wide" href="signup.html">Talk to sales</a>
+      <div class="plan" data-base="349" data-incl="7000" data-rate="0.12">
+        <h3>Scale<span class="tag" hidden>Best fit</span></h3>
+        <p>For busy support teams that need control.</p>
+        <div class="price"><b>$349</b><span>a month</span></div>
+        <p class="fine">7,000 AI answers included, then $0.12 each</p>
+        <p class="est" aria-live="polite"></p>
+        <a class="btn btn-wide" href="signup.html">Talk to sales</a>
         <ul class="ticks">
-          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Unlimited questions</li>
-          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Unlimited data sources</li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Everything in Growth</li>
           <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Unlimited seats</li>
           <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Single sign-on</li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Custom actions</li>
           <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Priority support</li>
         </ul>
       </div>
@@ -109,27 +115,28 @@
   </div>
 </section>
 
-<!-- ===== Compare ===== -->
 <section class="section section-tint">
   <div class="wrap">
     <div class="head"><h2>Compare the plans</h2></div>
     <div class="table-scroll">
       <table class="compare">
         <thead>
-          <tr><th scope="col"><span class="sr">Feature</span></th><th scope="col">Starter</th><th scope="col">Team</th><th scope="col">Business</th></tr>
+          <tr><th scope="col"><span class="sr">Feature</span></th><th scope="col">Starter</th><th scope="col">Growth</th><th scope="col">Scale</th></tr>
         </thead>
         <tbody>
-          <tr class="group"><th scope="colgroup" colspan="4">Asking</th></tr>
-          <tr><th scope="row">Questions each month</th><td>200</td><td>2,000</td><td>Unlimited</td></tr>
-          <tr><th scope="row">Follow-up questions</th><td><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></td><td><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></td><td><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></td></tr>
-          <tr><th scope="row">Saved questions</th><td>10</td><td>Unlimited</td><td>Unlimited</td></tr>
-          <tr class="group"><th scope="colgroup" colspan="4">Data</th></tr>
-          <tr><th scope="row">Data sources</th><td>2</td><td>10</td><td>Unlimited</td></tr>
-          <tr><th scope="row">Sync</th><td>Every hour</td><td>Every 15 minutes</td><td>Every 5 minutes</td></tr>
+          <tr class="group"><th scope="colgroup" colspan="4">Answers</th></tr>
+          <tr><th scope="row">AI answers included each month</th><td>300</td><td>1,500</td><td>7,000</td></tr>
+          <tr><th scope="row">Price for each extra answer</th><td>$0.30</td><td>$0.20</td><td>$0.12</td></tr>
+          <tr><th scope="row">Answers from help center and files</th><td><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></td><td><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></td><td><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></td></tr>
+          <tr><th scope="row">Answers from past conversations</th><td><span aria-hidden="true">-</span><span class="sr">Not included</span></td><td><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></td><td><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></td></tr>
+          <tr class="group"><th scope="colgroup" colspan="4">Channels</th></tr>
+          <tr><th scope="row">Website chat</th><td><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></td><td><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></td><td><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></td></tr>
+          <tr><th scope="row">Email, WhatsApp and Instagram</th><td><span aria-hidden="true">-</span><span class="sr">Not included</span></td><td><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></td><td><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></td></tr>
           <tr class="group"><th scope="colgroup" colspan="4">Team</th></tr>
-          <tr><th scope="row">Seats</th><td>3</td><td>15</td><td>Unlimited</td></tr>
-          <tr><th scope="row">Scheduled answers and alerts</th><td><span aria-hidden="true">-</span><span class="sr">Not included</span></td><td><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></td><td><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></td></tr>
-          <tr><th scope="row">Roles and permissions</th><td><span aria-hidden="true">-</span><span class="sr">Not included</span></td><td><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></td><td><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></td></tr>
+          <tr><th scope="row">Seats</th><td>2</td><td>10</td><td>Unlimited</td></tr>
+          <tr><th scope="row">Hand-over rules</th><td>Basic</td><td><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></td><td><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></td></tr>
+          <tr><th scope="row">Actions (orders, billing, returns)</th><td><span aria-hidden="true">-</span><span class="sr">Not included</span></td><td><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></td><td><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></td></tr>
+          <tr><th scope="row">Custom actions</th><td><span aria-hidden="true">-</span><span class="sr">Not included</span></td><td><span aria-hidden="true">-</span><span class="sr">Not included</span></td><td><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></td></tr>
           <tr><th scope="row">Single sign-on</th><td><span aria-hidden="true">-</span><span class="sr">Not included</span></td><td><span aria-hidden="true">-</span><span class="sr">Not included</span></td><td><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></td></tr>
           <tr class="group"><th scope="colgroup" colspan="4">Help</th></tr>
           <tr><th scope="row">Email support</th><td><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></td><td><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></td><td><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></td></tr>
@@ -140,26 +147,25 @@
   </div>
 </section>
 
-<!-- ===== Questions ===== -->
 <section class="section">
   <div class="wrap faq-grid">
     <div><h2>Billing questions</h2></div>
     <div class="faq">
           <details open>
-            <summary>Can I change plans later?</summary>
-            <p>Yes. Move up or down at any time. We charge or credit the difference for the days left in your billing period.</p>
+            <summary>What if I go over my included answers?</summary>
+            <p>Nothing stops. Each extra answer is charged at your plan's rate on the next bill, and you can set a monthly limit.</p>
           </details>
           <details>
-            <summary>What counts as a question?</summary>
-            <p>Each new question counts once. Opening a saved answer again, or a scheduled answer arriving, does not count.</p>
+            <summary>Can I change plans later?</summary>
+            <p>Yes, at any time. We charge or credit the difference for the days left in your billing period.</p>
+          </details>
+          <details>
+            <summary>Do hand-overs to my team cost anything?</summary>
+            <p>No. You only pay for conversations Clarivo finishes on its own.</p>
           </details>
           <details>
             <summary>Do you offer refunds?</summary>
             <p>If Clarivo is not right for you, write to us within 30 days of paying and we will refund that payment.</p>
-          </details>
-          <details>
-            <summary>Is there a discount for charities and schools?</summary>
-            <p>Yes. Registered charities and schools get half off any plan. Contact us to set it up.</p>
           </details>
     </div>
   </div>
@@ -168,11 +174,9 @@
 <!-- ===== Call to action ===== -->
 <section class="cta band">
   <div class="wrap">
-    <h2>Stop digging. Start asking.</h2>
-    <div>
-      <div class="row"><a class="btn" href="signup.html">Start free</a><a class="btn btn-line" href="contact.html">Talk to sales</a></div>
-      <p class="fine" style="margin-top:.9rem">Free for 14 days. No card needed.</p>
-    </div>
+    <h2>Let your team sleep. Clarivo is on the night shift.</h2>
+    <p class="lead">Free for 14 days, with 100 AI answers on us. No card needed.</p>
+    <div class="row"><a class="btn" href="signup.html">Try it free</a><a class="btn btn-line" href="contact.html">Book a demo</a></div>
   </div>
 </section>
 </main>
@@ -182,8 +186,8 @@
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <a class="logo" href="index.html" aria-label="Clarivo home"><svg viewBox="0 0 26 26" fill="currentColor" aria-hidden="true"><rect x="2" y="13" width="6" height="11" rx="2"/><rect x="10" y="7" width="6" height="17" rx="2"/><rect x="18" y="2" width="6" height="22" rx="2"/></svg>Clarivo</a>
-        <p>Answers from your business data, in plain words. Clarivo is a demo brand made for this template.</p>
+        <a class="logo" href="index.html" aria-label="Clarivo home"><svg viewBox="0 0 28 28" fill="currentColor" aria-hidden="true"><path d="M5 3h18a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H12l-6 5v-5H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z"/><path d="M14 6.5l1.4 3.6 3.6 1.4-3.6 1.4L14 16.5l-1.4-3.6L9 11.5l3.6-1.4z" fill="var(--logo-spark, #fff)"/></svg>Clarivo</a>
+        <p>An AI support agent that answers customers and knows when to call a person. Clarivo is a demo brand made for this template.</p>
       </div>
       <div>
         <h4>Product</h4>
@@ -191,16 +195,16 @@
           <li><a href="features.html">Features</a></li>
           <li><a href="pricing.html">Pricing</a></li>
           <li><a href="changelog.html">Changelog</a></li>
-          <li><a href="dashboard.html">Dashboard demo</a></li>
+          <li><a href="dashboard.html">Inbox demo</a></li>
         </ul>
       </div>
       <div>
-        <h4>Company</h4>
+        <h4>Resources</h4>
         <ul>
+          <li><a href="help.html">Help center</a></li>
           <li><a href="blog.html">Blog</a></li>
           <li><a href="contact.html">Contact</a></li>
           <li><a href="waitlist.html">Waitlist page</a></li>
-          <li><a href="404.html">404 page</a></li>
         </ul>
       </div>
       <div>
@@ -208,6 +212,7 @@
         <ul>
           <li><a href="signin.html">Sign in</a></li>
           <li><a href="signup.html">Create an account</a></li>
+          <li><a href="404.html">404 page</a></li>
         </ul>
       </div>
     </div>
@@ -216,9 +221,9 @@
       <div class="swatches">
         <span>Brand colour</span>
         <button class="swatch" type="button" data-accent-set="sun" style="background:#2747f5" aria-label="Blue" aria-pressed="true"></button>
-        <button class="swatch" type="button" data-accent-set="amber" style="background:#ffd84a" aria-label="Yellow" aria-pressed="false"></button>
-        <button class="swatch" type="button" data-accent-set="mint" style="background:#7fe3ba" aria-label="Mint" aria-pressed="false"></button>
-        <button class="swatch" type="button" data-accent-set="coral" style="background:#ff7f5e" aria-label="Coral" aria-pressed="false"></button>
+        <button class="swatch" type="button" data-accent-set="violet" style="background:#6b3df5" aria-label="Violet" aria-pressed="false"></button>
+        <button class="swatch" type="button" data-accent-set="forest" style="background:#0f7a55" aria-label="Green" aria-pressed="false"></button>
+        <button class="swatch" type="button" data-accent-set="tangerine" style="background:#ff6a2b" aria-label="Orange" aria-pressed="false"></button>
       </div>
     </div>
   </div>
