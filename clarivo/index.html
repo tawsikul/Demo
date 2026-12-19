@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clarivo - Your data has answers. Just ask.</title>
+  <meta name="description" content="Clarivo answers questions about your business data in plain words, with a chart and the working behind it.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <!-- Sets light or dark mode and the brand colour before the page is drawn -->
+  <script>
+    (function () {
+      try {
+        var d = document.documentElement;
+        d.dataset.theme = localStorage.getItem("clarivo-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        var a = localStorage.getItem("clarivo-accent");
+        if (a && a !== "sun") d.dataset.accent = a;
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="home">
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ===== Header ===== -->
+<header class="site-head">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Clarivo home"><svg viewBox="0 0 26 26" fill="currentColor" aria-hidden="true"><rect x="2" y="13" width="6" height="11" rx="2"/><rect x="10" y="7" width="6" height="17" rx="2"/><rect x="18" y="2" width="6" height="22" rx="2"/></svg>Clarivo</a>
+    <nav class="nav" aria-label="Main"><a href="features.html">Product</a><a href="pricing.html">Pricing</a><a href="blog.html">Blog</a><a href="changelog.html">Changelog</a></nav>
+    <div class="head-tools">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch between light and dark mode"><svg class="ico ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5z"/></svg><svg class="ico ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></svg></button>
+      <a class="signin" href="signin.html">Sign in</a>
+      <a class="btn btn-small" href="signup.html">Start free</a>
+      <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Menu"><svg class="ico ico-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="ico ico-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+  </div>
+  <nav class="mobile-nav wrap" id="mobile-nav" aria-label="Mobile">
+    <a href="features.html">Product</a><a href="pricing.html">Pricing</a><a href="blog.html">Blog</a><a href="changelog.html">Changelog</a><a href="signin.html">Sign in</a>
+    <a class="btn btn-wide" href="signup.html">Start free</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- ===== Hero ===== -->
+<section class="hero band">
+  <div class="wrap hero-top">
+    <h1>Your data has answers. Just ask for them.</h1>
+    <div class="hero-side">
+      <p>Clarivo connects to the tools you already use and turns a typed question into a clear sentence, a chart and the working behind it.</p>
+      <div class="row"><a class="btn" href="signup.html">Start free</a><a class="btn btn-line" href="pricing.html">See pricing</a></div>
+      <p class="fine">Free for 14 days. No card needed.</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="ask" data-ask>
+      <div class="ask-bar"><b>Demo store</b><span>4 sources connected</span><span class="live"><i class="dot"></i>Synced 6 minutes ago</span></div>
+      <div class="ask-body">
+        <div class="ask-list">
+          <h2>Try a question</h2>
+          <ul>
+            <li><button class="ask-q" type="button" data-ask-pick="revenue" aria-pressed="true">How did revenue change this quarter?</button></li>
+            <li><button class="ask-q" type="button" data-ask-pick="plans" aria-pressed="false">Which plan brings in the most money?</button></li>
+            <li><button class="ask-q" type="button" data-ask-pick="signups" aria-pressed="false">Where do new signups come from?</button></li>
+            <li><button class="ask-q" type="button" data-ask-pick="churn" aria-pressed="false">How many customers left last month?</button></li>
+          </ul>
+        </div>
+        <div class="ask-main">
+          <form class="ask-form">
+            <label class="sr" for="ask-input">Your question</label>
+            <input class="input" id="ask-input" type="text" value="How did revenue change this quarter?" autocomplete="off">
+            <button class="btn" type="submit">Ask</button>
+          </form>
+          <!-- The answer is filled in by assets/js/app.js, section 5 -->
+          <div class="ask-answer" data-ask-answer aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Sources ===== -->
+<section class="wrap sources">
+  <h2>Connects to the tools you already use</h2>
+  <ul>
+    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg>Payments</li>
+    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg>Databases</li>
+    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15h16M10 4v16"/></svg>Spreadsheets</li>
+    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.2 3-5 6-5s5.4 1.8 6 5M16 5.2a3.2 3.2 0 0 1 0 5.6M18 14.3c1.7.8 2.7 2.4 3 4.7"/></svg>CRM</li>
+    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Support desk</li>
+    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2.5-6 4 12 2.5-6h5"/></svg>Web analytics</li>
+  </ul>
+</section>
+
+<!-- ===== Features ===== -->
+<section class="section">
+  <div class="wrap">
+    <!-- Feature 1 -->
+    <div class="feature split">
+      <div>
+        <h2>Ask in plain words</h2>
+        <p class="lead">Type the question the way you would say it to a colleague. Clarivo writes the query, runs it and explains the result.</p>
+        <ul class="ticks">
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>No SQL or formulas to learn</li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Follow-up questions keep the context</li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Works in English, Spanish, German and French</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Which plan brings in the most money?</h3>
+          <div class="tabs" role="tablist" aria-label="Answer or query">
+            <button type="button" role="tab" id="tab-a" aria-controls="pane-a" aria-selected="true">Answer</button>
+            <button type="button" role="tab" id="tab-q" aria-controls="pane-q" aria-selected="false" tabindex="-1">Query</button>
+          </div>
+        </div>
+        <div class="panel-body" id="pane-a" role="tabpanel" aria-labelledby="tab-a">
+          <p class="big-number">$96,400</p>
+          <p>The Team plan, just over half of all revenue this quarter.</p>
+          <div data-chart='{"type":"rows","money":true,"rowHead":"Plan","label":"Revenue by plan this quarter","labels":["Team","Starter","Business"],"series":[{"name":"Revenue","color":"var(--c1)","values":[96400,51600,36200]}]}'></div>
+        </div>
+        <div class="panel-body" id="pane-q" role="tabpanel" aria-labelledby="tab-q" hidden>
+<pre class="code"><code><span class="k">SELECT</span> plans.name, <span class="k">SUM</span>(orders.amount) <span class="k">AS</span> revenue
+<span class="k">FROM</span> orders
+<span class="k">JOIN</span> plans <span class="k">ON</span> plans.id = orders.plan_id
+<span class="k">WHERE</span> orders.status = <span class="s">'paid'</span>
+  <span class="k">AND</span> orders.paid_at &gt;= <span class="s">'2026-04-01'</span>
+<span class="k">GROUP BY</span> plans.name
+<span class="k">ORDER BY</span> revenue <span class="k">DESC</span>;</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feature 2 -->
+    <div class="feature split split-flip">
+      <div>
+        <h2>Check how every answer was worked out</h2>
+        <p class="lead">Each answer lists the tables it read, the filters it used and when the data was last synced. If a number looks wrong, you can see why in seconds.</p>
+        <ul class="ticks">
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>The full query is one click away</li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Shared definitions, so revenue means one thing</li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Answers say so when the data is not enough</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3>How this was worked out</h3></div>
+        <div class="panel-body">
+          <dl class="facts">
+            <div><dt>Tables</dt><dd>orders, refunds</dd></div>
+            <div><dt>Filter</dt><dd>Paid orders, 1 Apr to 30 Jun</dd></div>
+            <div><dt>Rows read</dt><dd>48,210</dd></div>
+            <div><dt>Last synced</dt><dd>6 minutes ago</dd></div>
+            <div><dt>Definition</dt><dd>Revenue = paid orders minus refunds</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feature 3 -->
+    <div class="feature split">
+      <div>
+        <h2>Send answers where your team already works</h2>
+        <p class="lead">Save a question once and Clarivo sends the fresh answer on a schedule, by email or to your team chat.</p>
+        <ul class="ticks">
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Daily, weekly or monthly</li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Alerts when a number moves more than you expect</li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>A link anyone on the team can open</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3>Scheduled answers</h3></div>
+        <div class="panel-body">
+          <ul class="sched">
+            <li><div><b id="s1">Weekly revenue summary</b><span>Mondays at 9:00, to the sales channel</span></div><button class="switch" type="button" role="switch" aria-checked="true" aria-labelledby="s1"></button></li>
+            <li><div><b id="s2">New signups by channel</b><span>First day of the month, by email</span></div><button class="switch" type="button" role="switch" aria-checked="true" aria-labelledby="s2"></button></li>
+            <li><div><b id="s3">Customers at risk of leaving</b><span>Every day at 8:00, to the success team</span></div><button class="switch" type="button" role="switch" aria-checked="false" aria-labelledby="s3"></button></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== How it works ===== -->
+<section class="section section-tint">
+  <div class="wrap">
+    <div class="head">
+      <h2>From sign-up to first answer in about ten minutes</h2>
+    </div>
+    <ol class="steps">
+      <li><h3>Connect a source</h3><p>Pick your database, payment tool or spreadsheet and sign in. Clarivo only needs read access.</p></li>
+      <li><h3>Ask a question</h3><p>Type it in plain words. You get a sentence, a chart and the working behind it.</p></li>
+      <li><h3>Share the answer</h3><p>Send a link, pin it to a board or schedule it for every Monday morning.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===== Pricing ===== -->
+<section class="section">
+  <div class="wrap">
+    <div class="head">
+      <h2>Simple plans. Change or cancel any time.</h2>
+      <p class="lead">Every plan starts with a 14-day free trial. <a href="pricing.html">Compare every feature</a>.</p>
+    </div>
+    <div data-bill>
+      <div class="bill">
+        <div class="chips" role="group" aria-label="Billing period">
+          <button class="chip" type="button" data-bill-set="month" aria-pressed="true">Monthly</button>
+          <button class="chip" type="button" data-bill-set="year" aria-pressed="false">Yearly</button>
+        </div>
+        <span class="fine">Yearly saves about 16%.</span>
+      </div>
+      <div class="plans">
+      <div class="plan">
+        <h3>Starter</h3>
+        <p>For one person or a small team getting their first answers.</p>
+        <div class="price"><b data-m="$19" data-y="$16">$19</b><span>a month</span></div>
+        <p class="fine" data-m="Billed every month" data-y="$192 billed once a year">Billed every month</p>
+        <a class="btn btn-line btn-wide" href="signup.html">Start free</a>
+        <ul class="ticks">
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>200 questions a month</li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>2 data sources</li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>3 seats</li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Email support</li>
+        </ul>
+      </div>
+      <div class="plan plan-main">
+        <h3>Team<span class="tag">Most picked</span></h3>
+        <p>For growing teams that ask every day and share what they find.</p>
+        <div class="price"><b data-m="$49" data-y="$41">$49</b><span>a month</span></div>
+        <p class="fine" data-m="Billed every month" data-y="$492 billed once a year">Billed every month</p>
+        <a class="btn btn-wide" href="signup.html">Start free</a>
+        <ul class="ticks">
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>2,000 questions a month</li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>10 data sources</li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>15 seats</li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Scheduled answers and alerts</li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Roles and permissions</li>
+        </ul>
+      </div>
+      <div class="plan">
+        <h3>Business</h3>
+        <p>For companies that need control, single sign-on and fast help.</p>
+        <div class="price"><b data-m="$129" data-y="$108">$129</b><span>a month</span></div>
+        <p class="fine" data-m="Billed every month" data-y="$1,296 billed once a year">Billed every month</p>
+        <a class="btn btn-line btn-wide" href="signup.html">Talk to sales</a>
+        <ul class="ticks">
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Unlimited questions</li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Unlimited data sources</li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Unlimited seats</li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Single sign-on</li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Priority support</li>
+        </ul>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Customer quotes (sample text: replace with real quotes) ===== -->
+<section class="section section-tint">
+  <div class="wrap">
+    <div class="head"><h2>What customers say</h2></div>
+    <div class="quotes">
+      <figure class="quote">
+        <blockquote>Put a real customer quote here. One clear result, in their own words, works better than a paragraph of praise.</blockquote>
+        <figcaption><span class="avatar" aria-hidden="true">CN</span><span><b>Customer name</b>Role, Company</span></figcaption>
+      </figure>
+      <figure class="quote">
+        <blockquote>A second quote sits well beside the first. Pick one from a different kind of customer, so more visitors see themselves.</blockquote>
+        <figcaption><span class="avatar" aria-hidden="true">CN</span><span><b>Customer name</b>Role, Company</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Questions ===== -->
+<section class="section">
+  <div class="wrap faq-grid">
+    <div>
+      <h2>Questions people ask before they start</h2>
+      <p class="lead" style="margin-top:1.1rem">Still not sure? <a href="contact.html">Talk to a person</a>.</p>
+    </div>
+    <div class="faq">
+          <details open>
+            <summary>Do I need to know SQL?</summary>
+            <p>No. You type a question in plain words and Clarivo writes the query for you. If you do know SQL, you can open the query, read it and change it.</p>
+          </details>
+          <details>
+            <summary>Which data sources can I connect?</summary>
+            <p>Common databases, payment tools, spreadsheets, CRM and support tools. Each plan sets how many sources you can connect at once.</p>
+          </details>
+          <details>
+            <summary>Can I check how an answer was worked out?</summary>
+            <p>Yes. Every answer shows the tables it read, the filters it used and the query behind it.</p>
+          </details>
+          <details>
+            <summary>Does Clarivo change my data?</summary>
+            <p>No. Clarivo connects with read-only access, so it can read your tables but never write to them.</p>
+          </details>
+          <details>
+            <summary>What happens when the trial ends?</summary>
+            <p>You pick a plan or your workspace pauses. Nothing is deleted for 30 days, so you can come back to it.</p>
+          </details>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Call to action ===== -->
+<section class="cta band">
+  <div class="wrap">
+    <h2>Stop digging. Start asking.</h2>
+    <div>
+      <div class="row"><a class="btn" href="signup.html">Start free</a><a class="btn btn-line" href="contact.html">Talk to sales</a></div>
+      <p class="fine" style="margin-top:.9rem">Free for 14 days. No card needed.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ===== Footer ===== -->
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="index.html" aria-label="Clarivo home"><svg viewBox="0 0 26 26" fill="currentColor" aria-hidden="true"><rect x="2" y="13" width="6" height="11" rx="2"/><rect x="10" y="7" width="6" height="17" rx="2"/><rect x="18" y="2" width="6" height="22" rx="2"/></svg>Clarivo</a>
+        <p>Answers from your business data, in plain words. Clarivo is a demo brand made for this template.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="features.html">Features</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="changelog.html">Changelog</a></li>
+          <li><a href="dashboard.html">Dashboard demo</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="waitlist.html">Waitlist page</a></li>
+          <li><a href="404.html">404 page</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Account</h4>
+        <ul>
+          <li><a href="signin.html">Sign in</a></li>
+          <li><a href="signup.html">Create an account</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>&copy; <span data-year>2026</span> Clarivo. All rights reserved.</span>
+      <div class="swatches">
+        <span>Brand colour</span>
+        <button class="swatch" type="button" data-accent-set="sun" style="background:#2747f5" aria-label="Blue" aria-pressed="true"></button>
+        <button class="swatch" type="button" data-accent-set="amber" style="background:#ffd84a" aria-label="Yellow" aria-pressed="false"></button>
+        <button class="swatch" type="button" data-accent-set="mint" style="background:#7fe3ba" aria-label="Mint" aria-pressed="false"></button>
+        <button class="swatch" type="button" data-accent-set="coral" style="background:#ff7f5e" aria-label="Coral" aria-pressed="false"></button>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/app.js" defer></script>
+</body>
+</html>
