@@ -1,0 +1,23 @@
+name: Build Lantern Oath Android app
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["lantern-oath/**", "lantern-oath-android/**", ".github/workflows/lantern-oath-apk.yml"]
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "8.10.2" }
+      - run: gradle -p lantern-oath-android assembleDebug --no-daemon
+      - run: cp lantern-oath-android/app/build/outputs/apk/debug/app-debug.apk Lantern-Oath.apk
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release view lantern-oath || gh release create lantern-oath --title "Lantern Oath for Android" --notes "Test build. Download Lantern-Oath.apk and open it on an Android phone."
+          gh release upload lantern-oath Lantern-Oath.apk --clobber
