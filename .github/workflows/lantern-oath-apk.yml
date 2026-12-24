@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["lantern-oath/**", "lantern-oath-android/**", ".github/workflows/lantern-oath-apk.yml"]
+    paths: ["kairo/**", "lantern-oath-android/**", ".github/workflows/lantern-oath-apk.yml"]
 permissions:
   contents: write
 jobs:

@@ -1,0 +1,7 @@
+Lantern Oath: Kairo - credits
+
+Game code, character design, outfit, moves, lighting and effects were made with code by Claude Opus 5.6 for this game, and rendered in Blender.
+Body base mesh and shape targets: MakeHuman, CC0. https://static.makehumancommunity.org
+Arena paintings: made for this game with AI image tools on Higgsfield.
+Sounds: layered from SFX Kit by Wyzowl (CC0) and Kenney starter kits (CC0). https://github.com/wyzowl/sfx-kit https://kenney.nl
+Font: Schibsted Grotesk, SIL Open Font License 1.1 (licence text included).
